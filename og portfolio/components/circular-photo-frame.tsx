@@ -1,7 +1,8 @@
 "use client"
 
 import { useState } from "react"
-import { Camera, User } from "lucide-react"
+import { Camera } from "lucide-react"
+import Image from "next/image"
 
 export function CircularPhotoFrame() {
   const [isHovered, setIsHovered] = useState(false)
@@ -22,9 +23,11 @@ export function CircularPhotoFrame() {
       >
         {/* Photo container with headshot */}
         <div className="w-full h-full relative group">
-          <img
+          <Image
             src="/professional-headshot-of-computer-science-student.jpg"
             alt="Anurag Pandey"
+            fill
+            sizes="(max-width: 768px) 288px, 320px"
             className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
           />
 

@@ -21,7 +21,6 @@ export function CustomCursor() {
         let mouseY = -100
         let ringX = -100
         let ringY = -100
-        let isHovering = false
         let rafId: number
 
         // Directly position dot — no lag
@@ -35,7 +34,6 @@ export function CustomCursor() {
         const onEnterInteractive = (e: MouseEvent) => {
             const target = e.target as HTMLElement
             if (target?.closest?.("a, button, [role='button'], input, textarea, select, label, .interactive")) {
-                isHovering = true
                 ring.style.width = "44px"
                 ring.style.height = "44px"
                 ring.style.opacity = "0.6"
@@ -46,7 +44,6 @@ export function CustomCursor() {
         const onLeaveInteractive = (e: MouseEvent) => {
             const target = e.target as HTMLElement
             if (target?.closest?.("a, button, [role='button'], input, textarea, select, label, .interactive")) {
-                isHovering = false
                 ring.style.width = "28px"
                 ring.style.height = "28px"
                 ring.style.opacity = "0.5"

@@ -1,4 +1,3 @@
-import { Card } from "@/components/ui/card"
 import dynamic from "next/dynamic"
 
 const ActivityCalendars = dynamic(
@@ -23,12 +22,12 @@ export function About() {
               </p>
 
               <p className="text-lg text-muted-foreground text-pretty leading-relaxed">
-                I'm pursuing my CS degree while working on projects that genuinely excite me. Whether I'm crafting efficient data structures, training models to spot hidden patterns, or building decentralized apps, I love tackling problems that need both technical skill and creative problem solving.
+                I&apos;m pursuing my CS degree while working on projects that genuinely excite me. Whether I&apos;m crafting efficient data structures, training models to spot hidden patterns, or building decentralized apps, I love tackling problems that need both technical skill and creative problem solving.
               </p>
             </div>
             <div className="space-y-6">
               <p className="text-lg text-muted-foreground text-pretty leading-relaxed pt-0 md:pt-0">
-                When I'm not coding, you'll find me diving into research papers over coffee, contributing to open source, or getting into those deep conversations about where tech is heading. I've learned that the best solutions usually come from bouncing ideas off people who see things differently.
+                When I&apos;m not coding, you&apos;ll find me diving into research papers over coffee, contributing to open source, or getting into those deep conversations about where tech is heading. I&apos;ve learned that the best solutions usually come from bouncing ideas off people who see things differently.
               </p>
 
               <div className="p-6 rounded-2xl bg-primary/5 border border-primary/10 space-y-2">

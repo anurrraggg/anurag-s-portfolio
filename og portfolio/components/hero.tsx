@@ -2,7 +2,7 @@
 
 import { Button } from "@/components/ui/button"
 import { CircularPhotoFrame } from "@/components/circular-photo-frame"
-import { ArrowDown, Github, Instagram, Linkedin, Mail } from "lucide-react"
+import { ArrowDown, Github, Linkedin, Mail } from "lucide-react"
 import { useState } from "react"
 import dynamic from "next/dynamic"
 
@@ -28,7 +28,7 @@ export function Hero() {
         <div className="space-y-8">
           <div className="space-y-6">
             <div className="space-y-2">
-              <p className="text-muted-foreground font-mono text-sm animate-gentle-pulse">Hey there, I'm</p>
+              <p className="text-muted-foreground font-mono text-sm animate-gentle-pulse">Hey there, I&apos;m</p>
               <h1 className="text-4xl lg:text-6xl font-bold text-balance">Anurag Pandey</h1>
             </div>
 
@@ -37,7 +37,7 @@ export function Hero() {
             </p>
 
             <p className="text-lg text-muted-foreground max-w-lg text-pretty leading-relaxed">
-              I'm a CS student drawn to elegant algorithms and machine learning's pattern finding magic. I'm exploring how these technologies, along with decentralized systems, can solve real problems and create genuine value.
+              I&apos;m a CS student drawn to elegant algorithms and machine learning&apos;s pattern finding magic. I&apos;m exploring how these technologies, along with decentralized systems, can solve real problems and create genuine value.
             </p>
           </div>
 

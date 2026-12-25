@@ -39,10 +39,10 @@ export function Projects() {
       <div className="max-w-6xl mx-auto">
         <div className="space-y-12">
           <div className="space-y-4">
-            <h2 className="text-3xl font-bold text-balance">Things I've built</h2>
+            <h2 className="text-3xl font-bold text-balance">Things I&apos;ve built</h2>
             <div className="w-16 h-0.5 bg-primary rounded-full" />
             <p className="text-muted-foreground max-w-2xl text-pretty leading-relaxed">
-              Here are some that I'm particularly proud of.
+              Here are some that I&apos;m particularly proud of.
             </p>
           </div>
 
@@ -107,23 +107,19 @@ export function Projects() {
                   {/* Links */}
                   <div className="flex items-center gap-3 pt-2">
                     {project.links.github && (
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        className="gap-2 hover:text-primary hover:bg-primary/10 transition-all duration-300"
-                      >
-                        <Github className="h-4 w-4" />
-                        Code
+                      <Button asChild variant="ghost" size="sm" className="gap-2 hover:text-primary hover:bg-primary/10 transition-all duration-300">
+                        <a href={project.links.github} target="_blank" rel="noopener noreferrer">
+                          <Github className="h-4 w-4" />
+                          Code
+                        </a>
                       </Button>
                     )}
                     {project.links.demo && (
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        className="gap-2 hover:text-primary hover:bg-primary/10 transition-all duration-300"
-                      >
-                        <ExternalLink className="h-4 w-4" />
-                        Live Demo
+                      <Button asChild variant="ghost" size="sm" className="gap-2 hover:text-primary hover:bg-primary/10 transition-all duration-300">
+                        <a href={project.links.demo} target="_blank" rel="noopener noreferrer">
+                          <ExternalLink className="h-4 w-4" />
+                          Live Demo
+                        </a>
                       </Button>
                     )}
                   </div>

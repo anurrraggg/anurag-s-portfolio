@@ -18,7 +18,16 @@ export const metadata: Metadata = {
   title: "Anurag Pandey",
   description:
     "CS student building thoughtful code that matters. Passionate about clean algorithms, machine learning patterns, and blockchain's promise to change how we connect.",
-  generator: " ",
+  openGraph: {
+    title: "Anurag Pandey",
+    description: "CS student building thoughtful software with algorithms, machine learning, and blockchain.",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Anurag Pandey",
+    description: "CS student building thoughtful software with algorithms, machine learning, and blockchain.",
+  },
 }
 
 export default function RootLayout({

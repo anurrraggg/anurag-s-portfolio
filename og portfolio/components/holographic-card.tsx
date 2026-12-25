@@ -55,6 +55,7 @@ function HolographicPlane() {
 
   return (
     <Plane args={[2, 1]} rotation={[0, 0, 0]}>
+      {/* @ts-expect-error custom shader material registered with react-three-fiber */}
       <holographicMaterial ref={materialRef} transparent />
     </Plane>
   )

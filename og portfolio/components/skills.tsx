@@ -32,7 +32,7 @@ export function Skills() {
             <h2 className="text-3xl font-bold text-balance">What I work with</h2>
             <div className="w-16 h-0.5 bg-primary rounded-full" />
             <p className="text-muted-foreground max-w-2xl text-pretty leading-relaxed">
-              These are the tools and technologies I've grown comfortable with through projects, coursework, and
+              These are the tools and technologies I&apos;ve grown comfortable with through projects, coursework, and
               countless hours of experimentation.
             </p>
           </div>

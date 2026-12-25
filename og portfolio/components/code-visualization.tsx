@@ -78,12 +78,10 @@ function CodeBlock() {
           key={index}
           position={[-1.8, 1.2 - index * 0.25, 0]}
           fontSize={0.12}
-          color={index === currentLine ? accentColor : primaryColor}
+          color={index === currentLine ? accentColor : `${primaryColor}99`}
           anchorX="left"
           anchorY="middle"
           font="/fonts/GeistMono-Regular.ttf"
-          transparent
-          opacity={index === currentLine ? 1 : 0.6}
         >
           {line}
         </Text>
@@ -115,12 +113,10 @@ function CodeBlock() {
       <Text
         position={[-2.2, -1.5, 0]}
         fontSize={0.2}
-        color={accentColor}
+        color={`${accentColor}66`}
         anchorX="center"
         anchorY="middle"
         font="/fonts/GeistMono-Regular.ttf"
-        transparent
-        opacity={0.4}
       >
         {"{ }"}
       </Text>
@@ -128,12 +124,10 @@ function CodeBlock() {
       <Text
         position={[2.2, 1.5, 0]}
         fontSize={0.15}
-        color={keywordColor}
+        color={`${keywordColor}66`}
         anchorX="center"
         anchorY="middle"
         font="/fonts/GeistMono-Regular.ttf"
-        transparent
-        opacity={0.4}
       >
         {"</>"}
       </Text>

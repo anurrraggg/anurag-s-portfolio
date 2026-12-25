@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react"
 import { Button } from "@/components/ui/button"
 import { ThemeToggle } from "@/components/theme-toggle"
+import { Menu, X } from "lucide-react"
 
 const navItems = [
   { name: "Home", href: "#home" },
@@ -14,6 +15,7 @@ const navItems = [
 
 export function Navigation() {
   const [activeSection, setActiveSection] = useState("home")
+  const [isOpen, setIsOpen] = useState(false)
 
   useEffect(() => {
     const handleScroll = () => {
@@ -40,6 +42,7 @@ export function Navigation() {
     const element = document.getElementById(href.slice(1))
     if (element) {
       element.scrollIntoView({ behavior: "smooth" })
+      setIsOpen(false)
     }
   }
 
@@ -49,6 +52,16 @@ export function Navigation() {
         <div className="glass rounded-full px-6 py-3">
           <div className="flex items-center justify-between">
             <div className="font-mono text-sm font-semibold text-primary">{"<AP />"}</div>
+            <Button
+              variant="ghost"
+              size="icon"
+              className="md:hidden"
+              aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+              aria-expanded={isOpen}
+              onClick={() => setIsOpen((open) => !open)}
+            >
+              {isOpen ? <X /> : <Menu />}
+            </Button>
             <div className="hidden md:flex items-center gap-1">
               {navItems.map((item) => (
                 <Button
@@ -69,6 +82,23 @@ export function Navigation() {
                 <ThemeToggle />
               </div>
             </div>
+            {isOpen && (
+              <div className="flex flex-col gap-1 pt-3 md:hidden">
+                {navItems.map((item) => (
+                  <Button
+                    key={item.name}
+                    variant="ghost"
+                    className="justify-start"
+                    onClick={() => scrollToSection(item.href)}
+                  >
+                    {item.name}
+                  </Button>
+                ))}
+                <div className="border-t border-border/50 pt-1">
+                  <ThemeToggle />
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </div>
