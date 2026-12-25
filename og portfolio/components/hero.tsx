@@ -2,7 +2,7 @@
 
 import { Button } from "@/components/ui/button"
 import { CircularPhotoFrame } from "@/components/circular-photo-frame"
-import { ArrowDown, Github, Linkedin, Mail } from "lucide-react"
+import { ArrowDown, Download, Github, Linkedin, Mail } from "lucide-react"
 import { useState } from "react"
 import dynamic from "next/dynamic"
 
@@ -33,15 +33,15 @@ export function Hero() {
             </div>
 
             <p className="text-xl lg:text-2xl text-foreground font-medium text-balance">
-              CS student crafting meaningful tech through algorithms, ML, and blockchain.
+              Computer Science undergraduate and SDE candidate building full-stack and AI-powered products.
             </p>
 
             <p className="text-lg text-muted-foreground max-w-lg text-pretty leading-relaxed">
-              I&apos;m a CS student drawn to elegant algorithms and machine learning&apos;s pattern finding magic. I&apos;m exploring how these technologies, along with decentralized systems, can solve real problems and create genuine value.
+              I build production-style applications with React, Node.js, Express, and MongoDB, and explore AI systems with LangChain, LangGraph, and RAG. I also enjoy solving algorithmic problems and competing on LeetCode.
             </p>
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center gap-4">
             <Button
               onClick={scrollToAbout}
               size="lg"
@@ -53,6 +53,12 @@ export function Hero() {
               <ArrowDown
                 className={`ml-2 h-4 w-4 transition-transform duration-300 ${isHovered ? "translate-y-1" : ""}`}
               />
+            </Button>
+            <Button asChild size="lg" variant="outline" className="interactive-card">
+              <a href="/Anurag-Pandey-Resume.pdf" download="Anurag-Pandey-Resume.pdf">
+                Download Resume
+                <Download className="ml-2 h-4 w-4" />
+              </a>
             </Button>
             <div className="flex items-center gap-2">
               <a

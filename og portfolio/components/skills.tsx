@@ -2,23 +2,22 @@ import { Card } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 
 const skillCategories = [
-
   {
-    title: "Machine Learning",
-    description: "Teaching machines to see patterns I can't",
-    skills: ["Neural Networks", "Computer Vision", "NLP", "TensorFlow", "PyTorch", "Scikit-learn"],
+    title: "Languages & Core CS",
+    description: "Foundations for building and reasoning about software",
+    skills: ["C++", "Java", "SQL", "Data Structures and Algorithms", "OOP", "DBMS", "Computer Networks"],
     color: "bg-primary/10 text-primary border-primary/20",
   },
   {
-    title: "Blockchain & Web3",
-    description: "Exploring decentralized futures",
-    skills: ["Solidity", "Ethereum", "Smart Contracts", "DeFi", "Web3.js", "Hardhat"],
+    title: "Full-Stack Development",
+    description: "Building responsive interfaces and connected services",
+    skills: ["React.js", "HTML", "CSS", "Node.js", "Express.js", "REST APIs", "JWT Authentication", "MongoDB", "MySQL"],
     color: "bg-primary/10 text-primary border-primary/20",
   },
   {
-    title: "Development Tools",
-    description: "The languages and tools I think in",
-    skills: ["Python", "JavaScript", "TypeScript", "React", "Node.js", "Git"],
+    title: "AI & Developer Tools",
+    description: "Exploring retrieval-based AI and practical development workflows",
+    skills: ["LangChain", "LangGraph", "RAG", "Gemini API", "Prompt Engineering", "Git", "GitHub", "Postman", "Vercel", "Render"],
     color: "bg-primary/10 text-primary border-primary/20",
   },
 ]

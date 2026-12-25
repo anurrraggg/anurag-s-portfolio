@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Badge } from "@/components/ui/badge"
-import { Mail, MapPin, Github, Linkedin, Instagram, Coffee } from "lucide-react"
+import { Mail, MapPin, Github, Linkedin, Instagram, Coffee, Phone } from "lucide-react"
 
 export function Contact() {
   const [status, setStatus] = useState<string | null>(null)
@@ -51,6 +51,10 @@ export function Contact() {
                   <div className="flex items-center gap-3">
                     <Mail className="h-5 w-5 text-primary" />
                     <a className="hover:text-primary transition-colors" href="mailto:anuragpandey945028@gmail.com">anuragpandey945028@gmail.com</a>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <Phone className="h-5 w-5 text-primary" />
+                    <a className="hover:text-primary transition-colors" href="tel:+917268955274">+91 7268955274</a>
                   </div>
                   <div className="flex items-center gap-3">
                     <MapPin className="h-5 w-5 text-primary" />

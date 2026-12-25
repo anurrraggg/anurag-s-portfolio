@@ -7,28 +7,49 @@ export function CustomCursor() {
     const ringRef = useRef<HTMLDivElement>(null)
 
     useEffect(() => {
-        // Only run on non-touch devices
-        if (typeof window === "undefined" || window.matchMedia("(pointer: coarse)").matches) return
+        if (typeof window === "undefined") return
 
         const dot = dotRef.current
         const ring = ringRef.current
         if (!dot || !ring) return
 
-        // Hide the default cursor globally
-        document.documentElement.style.cursor = "none"
-
+        const isCoarsePointer = window.matchMedia("(pointer: coarse)").matches
+        let activeTouchId: number | null = null
         let mouseX = -100
         let mouseY = -100
         let ringX = -100
         let ringY = -100
-        let rafId: number
+        let rafId: number | undefined
 
-        // Directly position dot — no lag
         const onMove = (e: MouseEvent) => {
             mouseX = e.clientX
             mouseY = e.clientY
-
             dot.style.transform = `translate(${mouseX}px, ${mouseY}px) translate(-50%, -50%)`
+        }
+
+        const onTouchStart = (e: PointerEvent) => {
+            if (e.pointerType !== "touch") return
+
+            activeTouchId = e.pointerId
+            dot.style.transform = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%, -50%)`
+            ring.style.transform = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%, -50%)`
+            dot.style.opacity = "1"
+            ring.style.opacity = "0.5"
+        }
+
+        const onTouchMove = (e: PointerEvent) => {
+            if (e.pointerId !== activeTouchId) return
+
+            dot.style.transform = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%, -50%)`
+            ring.style.transform = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%, -50%)`
+        }
+
+        const onTouchEnd = (e: PointerEvent) => {
+            if (e.pointerId !== activeTouchId) return
+
+            activeTouchId = null
+            dot.style.opacity = "0"
+            ring.style.opacity = "0"
         }
 
         const onEnterInteractive = (e: MouseEvent) => {
@@ -60,7 +81,6 @@ export function CustomCursor() {
             dot.style.transform = `translate(${mouseX}px, ${mouseY}px) translate(-50%, -50%)`
         }
 
-        // Spring-eased ring follows the dot
         const animate = () => {
             const ease = 0.12
             ringX += (mouseX - ringX) * ease
@@ -69,22 +89,35 @@ export function CustomCursor() {
             rafId = requestAnimationFrame(animate)
         }
 
-        document.addEventListener("mousemove", onMove, { passive: true })
-        document.addEventListener("mouseover", onEnterInteractive, { passive: true })
-        document.addEventListener("mouseout", onLeaveInteractive, { passive: true })
-        document.addEventListener("mousedown", onMouseDown, { passive: true })
-        document.addEventListener("mouseup", onMouseUp, { passive: true })
-
-        rafId = requestAnimationFrame(animate)
+        if (isCoarsePointer) {
+            dot.style.opacity = "0"
+            ring.style.opacity = "0"
+            document.addEventListener("pointerdown", onTouchStart, { passive: true })
+            document.addEventListener("pointermove", onTouchMove, { passive: true })
+            document.addEventListener("pointerup", onTouchEnd, { passive: true })
+            document.addEventListener("pointercancel", onTouchEnd, { passive: true })
+        } else {
+            document.documentElement.style.cursor = "none"
+            document.addEventListener("mousemove", onMove, { passive: true })
+            document.addEventListener("mouseover", onEnterInteractive, { passive: true })
+            document.addEventListener("mouseout", onLeaveInteractive, { passive: true })
+            document.addEventListener("mousedown", onMouseDown, { passive: true })
+            document.addEventListener("mouseup", onMouseUp, { passive: true })
+            rafId = requestAnimationFrame(animate)
+        }
 
         return () => {
             document.documentElement.style.cursor = ""
+            document.removeEventListener("pointerdown", onTouchStart)
+            document.removeEventListener("pointermove", onTouchMove)
+            document.removeEventListener("pointerup", onTouchEnd)
+            document.removeEventListener("pointercancel", onTouchEnd)
             document.removeEventListener("mousemove", onMove)
             document.removeEventListener("mouseover", onEnterInteractive)
             document.removeEventListener("mouseout", onLeaveInteractive)
             document.removeEventListener("mousedown", onMouseDown)
             document.removeEventListener("mouseup", onMouseUp)
-            cancelAnimationFrame(rafId)
+            if (rafId !== undefined) cancelAnimationFrame(rafId)
         }
     }, [])
 

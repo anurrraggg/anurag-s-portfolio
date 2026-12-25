@@ -56,7 +56,7 @@ export function ActivityCalendars() {
               key={`leetcode-${refreshKey}`}
               username={leetcodeUsername}
               size="medium"
-              ui="midnight"
+              ui="default"
             />
           </div>
         </Card>

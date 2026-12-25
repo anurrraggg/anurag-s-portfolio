@@ -6,29 +6,43 @@ import { ExternalLink, Github, Calendar, Users } from "lucide-react"
 
 const projects = [
   {
-    title: "CodeDuo",
+    title: "DevPilot",
     description:
-      "Created a tool in CodeDuo to visualize sorting and graph algorithms step-by-step. It helped me understand DSA better and is now used by others to learn core concepts interactively.",
-    tech: ["TypeScript", "React", "Next.js", "Framer Motion"],
-    category: "Educational",
-    status: "Live",
-    timeline: "Ongoing",
+      "Built a full-stack RAG assistant for GitHub repositories with an Auth, Sync, Index, and Chat pipeline. It retrieves code context to ground answers and uses an agent-style loop for retrieval and tool calls.",
+    tech: ["Java 17", "Node.js", "TypeScript", "Docker", "GitHub OAuth"],
+    category: "AI Developer Tool",
+    status: "In Progress",
+    timeline: "2026 - Present",
+    impact: "Repository-grounded answers",
     links: {
-      github: "https://github.com/anurrraggg/codeduo",
-      demo: "https://codeduojs.vercel.app/",
+      github: "https://github.com/anurrraggg/DevPilot",
     },
   },
   {
-    title: "PaperReviewTool",
+    title: "Delivery Tracker",
     description:
-      "ML model that analyzes text patterns to predict emotional states. Started as a personal project to understand my own writing patterns, evolved into a mental health tool.",
-    tech: ["Python", "TensorFlow", "NLP", "Flask"],
-    category: "Machine Learning",
-    status: "Research",
-    timeline: "4 months",
-    impact: "Research paper submitted",
+      "Built a delivery platform with customer, admin, and delivery-agent dashboards. It includes automatic order assignment, configurable dynamic pricing, and event-based audit logs for tracing order history.",
+    tech: ["React.js", "Node.js", "Express.js", "MongoDB"],
+    category: "Full-Stack",
+    status: "Completed",
+    timeline: "May - Jul 2026",
+    impact: "Three role-based dashboards",
     links: {
-      github: "https://github.com/anurrraggg/PaperReviewTool",
+      github: "https://github.com/anurrraggg",
+    },
+  },
+  {
+    title: "CodeDuo",
+    description:
+      "Built a coding learning platform with XP, daily streaks, and leaderboards. Firebase Authentication and Realtime Database persist each user's learning progress.",
+    tech: ["React.js", "Node.js", "Express.js", "Firebase"],
+    category: "Educational",
+    status: "Completed",
+    timeline: "Dec 2024 - May 2025",
+    impact: "Progress tracking and leaderboards",
+    links: {
+      github: "https://github.com/anurrraggg/codeduo",
+      demo: "https://codeduojs.vercel.app/",
     },
   },
 ]

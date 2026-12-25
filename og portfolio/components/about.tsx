@@ -18,22 +18,30 @@ export function About() {
           <div className="grid md:grid-cols-2 gap-12 items-start">
             <div className="space-y-6">
               <p className="text-lg text-muted-foreground text-pretty leading-relaxed">
-                My journey into computer science started with a simple realization: the best technology feels invisible. That curiosity sparked countless nights debugging neural networks, diving deep into algorithm optimization, and exploring how blockchain might actually change the way we trust each other online.
+                I&apos;m pursuing a B.Tech in Computer Science and Engineering at Pranveer Singh Institute of Technology, graduating in 2027. I&apos;m seeking software engineering roles where I can apply strong problem-solving skills and build useful, production-ready software.
               </p>
 
               <p className="text-lg text-muted-foreground text-pretty leading-relaxed">
-                I&apos;m pursuing my CS degree while working on projects that genuinely excite me. Whether I&apos;m crafting efficient data structures, training models to spot hidden patterns, or building decentralized apps, I love tackling problems that need both technical skill and creative problem solving.
+                My experience includes a Frontend Developer internship at RaySync Innovation LLP, where I built reusable React interfaces and integrated REST APIs across authentication, product management, and workflow automation.
               </p>
             </div>
             <div className="space-y-6">
               <p className="text-lg text-muted-foreground text-pretty leading-relaxed pt-0 md:pt-0">
-                When I&apos;m not coding, you&apos;ll find me diving into research papers over coffee, contributing to open source, or getting into those deep conversations about where tech is heading. I&apos;ve learned that the best solutions usually come from bouncing ideas off people who see things differently.
+                I enjoy building across the stack, from role-based dashboards and REST APIs to AI codebase assistants that retrieve context from GitHub repositories and ground their answers in source code.
               </p>
 
               <div className="p-6 rounded-2xl bg-primary/5 border border-primary/10 space-y-2">
-                <h4 className="font-semibold text-primary">Current Focus</h4>
+                <h4 className="font-semibold text-primary">Highlights</h4>
                 <p className="text-sm text-muted-foreground">
-                  Deepening my understanding of Large Language Model internals and exploring zero-knowledge proofs in blockchain privacy.
+                  LeetCode rating above 1600 with 600+ problems solved, including Global Rank 865 in Biweekly Contest 166. Top 10 finalist among 500+ teams at the IIT Kharagpur Hackathon.
+                </p>
+              </div>
+
+              <div className="p-6 rounded-2xl bg-primary/5 border border-primary/10 space-y-2">
+                <h4 className="font-semibold text-primary">Education</h4>
+                <p className="text-sm text-muted-foreground">
+                  B.Tech, Computer Science and Engineering - Pranveer Singh Institute of Technology, Kanpur (2023-2027).
+                  Previously attended City Montessori School, Lucknow.
                 </p>
               </div>
             </div>

@@ -1,7 +1,6 @@
 "use client"
 
 import { useState } from "react"
-import { Camera } from "lucide-react"
 import Image from "next/image"
 
 export function CircularPhotoFrame() {
@@ -24,7 +23,7 @@ export function CircularPhotoFrame() {
         {/* Photo container with headshot */}
         <div className="w-full h-full relative group">
           <Image
-            src="/professional-headshot-of-computer-science-student.jpg"
+            src="/1796248871795.jpg"
             alt="Anurag Pandey"
             fill
             sizes="(max-width: 768px) 288px, 320px"
@@ -33,16 +32,6 @@ export function CircularPhotoFrame() {
 
           {/* Subtle overlay accent */}
           <div className="absolute inset-0 bg-gradient-to-t from-background/20 to-transparent mix-blend-overlay"></div>
-
-          {/* Upload overlay hint (kept but made more subtle) */}
-          <div
-            className={`absolute inset-0 bg-primary/10 backdrop-blur-[2px] flex items-center justify-center transition-all duration-300 ${isHovered ? "opacity-100" : "opacity-0"}`}
-          >
-            <div className="text-center space-y-2 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
-              <Camera className="w-6 h-6 mx-auto text-primary" />
-              <p className="text-xs font-medium text-primary">Anurag Pandey</p>
-            </div>
-          </div>
         </div>
       </div>
 
