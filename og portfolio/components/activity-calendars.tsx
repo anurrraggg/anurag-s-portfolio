@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { GitHubCalendar } from "react-github-calendar"
+import GitHubCalendar from "react-github-calendar"
 import { Leetcodecalendar } from "react-leetcode-calendar"
 import { Card } from "@/components/ui/card"
 import { Github, Code2 } from "lucide-react"
